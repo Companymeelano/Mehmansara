@@ -65,14 +65,17 @@ public static class UserPermissionsStore
         if (all.TryGetValue(key, out var list) && list.Count > 0)
             return list.ToHashSet();
 
-        return (roleCode ?? "").ToLowerInvariant() switch
-        {
-            "reception" => new HashSet<string> { "home", "reservations", "reception", "guests", "notifications" },
-            "finance" => new HashSet<string> { "home", "reservations", "finance", "reports", "notifications" },
-            "housekeeping" => new HashSet<string> { "home", "housekeeping", "notifications" },
-            "maintenance" => new HashSet<string> { "home", "maintenance", "notifications" },
-            _ => new HashSet<string> { "home", "reservations", "reception", "guests", "notifications" }
-        };
+        var rc = (roleCode ?? "").ToLowerInvariant();
+        if (rc.Contains("پذیرش") || rc == "reception")
+            return new HashSet<string> { "home", "reservations", "reception", "guests", "notifications" };
+        if (rc.Contains("حسابدار") || rc.Contains("مالی") || rc == "finance")
+            return new HashSet<string> { "home", "reservations", "finance", "reports", "notifications" };
+        if (rc.Contains("خانه") || rc.Contains("نظافت") || rc == "housekeeping")
+            return new HashSet<string> { "home", "housekeeping", "notifications" };
+        if (rc.Contains("تأسیسات") || rc.Contains("تعمیرات") || rc == "maintenance")
+            return new HashSet<string> { "home", "maintenance", "notifications" };
+
+        return new HashSet<string> { "home", "reservations", "reception", "guests", "notifications" };
     }
 }
 

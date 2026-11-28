@@ -25,15 +25,18 @@ public partial class MainWindow : Window
         var nav = this.FindControl<ListBox>("NavList")!;
         var allowed = UserPermissionsStore.GetAllowedPages(session.User.Username, session.User.RoleTitle);
         ListBoxItem? firstVisible = null;
+        ListBoxItem? receptionItem = null;
         foreach (var obj in nav.Items)
         {
             if (obj is ListBoxItem li && li.Tag is string tag)
             {
                 li.IsVisible = allowed.Contains(tag);
                 if (li.IsVisible && firstVisible == null) firstVisible = li;
+                if (li.IsVisible && tag == "reception") receptionItem = li;
             }
         }
-        if (firstVisible != null) nav.SelectedItem = firstVisible;
+        if (receptionItem != null) nav.SelectedItem = receptionItem;
+        else if (firstVisible != null) nav.SelectedItem = firstVisible;
         Closing += async (_, _) =>
         {
             try { await _session.Api.CreateBackupAsync(); } catch { }
