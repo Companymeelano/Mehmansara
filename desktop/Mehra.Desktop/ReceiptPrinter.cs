@@ -52,7 +52,8 @@ public static class ReceiptPrinter
 <meta charset=""utf-8"" />
 <title>فاکتور اقامت — فراسا ({WebUtility.HtmlEncode(codeFa)})</title>
 <style>
-  @media print {{ body {{ padding: 0; }} .sheet {{ box-shadow: none; border-width: 1.5px; }} .no-print {{ display: none; }} }}
+  @page {{ size: A4 portrait; margin: 10mm; }}
+  @media print {{ body {{ padding: 0; background: #fff; }} .sheet {{ box-shadow: none; border-width: 1.5px; }} .no-print {{ display: none; }} }}
   body {{ font-family: Vazirmatn, Tahoma, sans-serif; background: #F7F3E9; color: #111; margin: 0; padding: 24px; font-size: 13px; }}
   .sheet {{ max-width: 720px; margin: 0 auto; background: #fff; border: 2px solid #111; border-radius: 12px; padding: 24px; box-shadow: 4px 4px 0 #111; }}
   .head {{ display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 16px; }}
@@ -64,7 +65,7 @@ public static class ReceiptPrinter
   table {{ width: 100%; border-collapse: collapse; margin: 12px 0; }}
   th, td {{ border: 1px solid #222; padding: 8px 10px; text-align: right; font-size: 12.5px; }}
   th {{ background: #EFEFEF; color: #111; font-weight: 700; width: 22%; }}
-  .ltr {{ direction: ltr; unicode-bidi: bidi-override; display: inline-block; font-weight: 700; }}
+  .ltr {{ direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 700; }}
   .rules {{ background: #F7F7F7; border: 1px solid #222; border-radius: 8px; padding: 10px 14px; font-size: 11.5px; line-height: 1.8; margin-top: 12px; }}
   .foot {{ margin-top: 14px; padding-top: 10px; border-top: 1.5px dashed #111; font-size: 11.5px; color: #111; line-height: 1.8; }}
   .company {{ text-align: center; margin-top: 8px; font-size: 10.5px; font-weight: 700; border-top: 1px solid #ccc; padding-top: 6px; }}
