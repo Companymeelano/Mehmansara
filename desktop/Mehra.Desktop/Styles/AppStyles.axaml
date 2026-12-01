@@ -85,6 +85,10 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BoxShadow" Value="0 4 14 0 #1216233D" />
   </Style>
+  <Style Selector="Border.card:pointerover">
+    <Setter Property="BorderBrush" Value="#D6C08A" />
+    <Setter Property="BoxShadow" Value="0 6 18 0 #1A16233D" />
+  </Style>
 
   <Style Selector="TextBox">
     <Setter Property="CornerRadius" Value="10" />
