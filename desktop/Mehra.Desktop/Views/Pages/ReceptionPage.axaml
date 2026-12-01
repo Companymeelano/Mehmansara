@@ -32,6 +32,32 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
+
+        <Border Background="#F7F3E9" CornerRadius="10" Padding="12" BorderBrush="#E4D9BE" BorderThickness="1">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <TextBlock Grid.Column="0" Text="نوع پذیرش:" Classes="bold" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" x:Name="OrgCategoryCombo" SelectedIndex="0" SelectionChanged="OnOrgCategoryChanged" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="عادی (شخصی)" Tag="عادی" />
+                <ComboBoxItem Content="فرهنگی / اداری" Tag="فرهنگی" />
+                <ComboBoxItem Content="شرکت / سازمان" Tag="شرکتی" />
+                <ComboBoxItem Content="باشگاه ورزشی" Tag="باشگاه" />
+              </ComboBox>
+            </Grid>
+            <Grid x:Name="OrgDetailsPanel" IsVisible="False" ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+              <TextBox Grid.Column="0" x:Name="OrgNameBox" Watermark="نام سازمان / شرکت / باشگاه…" />
+              <TextBox Grid.Column="1" x:Name="OrgLetterBox" Watermark="شماره معرفی‌نامه / قرارداد…" />
+              <TextBox Grid.Column="2" x:Name="OrgCountBox" Watermark="تعداد نفرات…" Text="1" />
+              <ComboBox Grid.Column="3" x:Name="OrgRoleCombo" SelectedIndex="0" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="مربی" />
+                <ComboBoxItem Content="ورزشکار / عضو باشگاه" />
+                <ComboBoxItem Content="کارمند / کارشناس" />
+                <ComboBoxItem Content="مدیر / سرپرست" />
+                <ComboBoxItem Content="همراه" />
+              </ComboBox>
+            </Grid>
+          </StackPanel>
+        </Border>
       </StackPanel>
     </Border>
 

@@ -24,7 +24,11 @@ public static class ReceiptPrinter
         string? notes = null,
         long baseAmountRial = 0,
         long discountRial = 0,
-        long depositRial = 0)
+        long depositRial = 0,
+        string? orgCategory = null,
+        string? orgName = null,
+        string? orgLetterNo = null,
+        string? memberRole = null)
     {
         var codeFa = Fa.Digits(code);
         var phoneFa = Fa.Digits(phone);
@@ -45,6 +49,11 @@ public static class ReceiptPrinter
     <tr><th>بیعانه پرداخت‌شده</th><td><strong>{WebUtility.HtmlEncode(Fa.Money(depositRial))}</strong></td><th>مانده حساب</th><td><strong>{WebUtility.HtmlEncode(remainingFa)}</strong></td></tr>"
             : $@"
     <tr><th>مانده حساب</th><td colspan=""3""><strong>{WebUtility.HtmlEncode(remainingFa)}</strong></td></tr>";
+
+        var orgRow = !string.IsNullOrWhiteSpace(orgName)
+            ? $@"
+    <tr><th>سازمان / باشگاه ({WebUtility.HtmlEncode(orgCategory ?? "سازمانی")})</th><td><strong>{WebUtility.HtmlEncode(orgName)}</strong></td><th>معرفی‌نامه / سمت</th><td>{WebUtility.HtmlEncode(Fa.Digits(orgLetterNo ?? "—"))} — {WebUtility.HtmlEncode(memberRole ?? "عضو")}</td></tr>"
+            : "";
 
         var html = $@"<!DOCTYPE html>
 <html lang=""fa"" dir=""rtl"">
@@ -89,6 +98,7 @@ public static class ReceiptPrinter
   </div>
   <table>
     <tr><th>نام مهمان</th><td>{WebUtility.HtmlEncode(guestName)}</td><th>تلفن همراه</th><td><span class=""ltr"">{WebUtility.HtmlEncode(phoneFa)}</span></td></tr>
+    {orgRow}
     <tr><th>شماره اتاق</th><td><strong>{WebUtility.HtmlEncode(roomFa)}</strong></td><th>تعداد نفرات</th><td>{WebUtility.HtmlEncode(Fa.Num(guestsCount))} نفر</td></tr>
     <tr><th>تاریخ ورود</th><td><span class=""ltr"">{WebUtility.HtmlEncode(checkInDisplay)}</span></td><th>تاریخ خروج</th><td><span class=""ltr"">{WebUtility.HtmlEncode(checkOutDisplay)}</span></td></tr>
     <tr><th>مدت اقامت</th><td colspan=""3"">{WebUtility.HtmlEncode(Fa.Num(nights))} شب</td></tr>

@@ -26,7 +26,6 @@
           <ListBox x:Name="NavList" Grid.Row="2" Classes="nav" SelectionChanged="OnNavChanged" FontSize="12">
             <ListBoxItem Content="🏠  خانه" Tag="home" Padding="8,4" />
             <ListBoxItem Content="🛏  اتاق‌ها" Tag="rooms" Padding="8,4" />
-            <ListBoxItem Content="📅  رزروها" Tag="reservations" Padding="8,4" />
             <ListBoxItem Content="🔑  پذیرش" Tag="reception" Padding="8,4" />
             <ListBoxItem Content="👥  مهمانان" Tag="guests" Padding="8,4" />
             <ListBoxItem Content="💳  مالی" Tag="finance" Padding="8,4" />

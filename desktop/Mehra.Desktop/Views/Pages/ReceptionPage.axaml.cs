@@ -316,12 +316,17 @@ public partial class ReceptionPage : UserControl
             paidRial = 0;
         }
         long remainingRial = Math.Max(0, _finalTotalRial - paidRial);
+        var orgCat = (OrgCategoryCombo?.SelectedItem as ComboBoxItem)?.Tag?.ToString();
+        var orgName = OrgNameBox?.Text?.Trim();
+        var orgLetter = OrgLetterBox?.Text?.Trim();
+        var orgRole = (OrgRoleCombo?.SelectedItem as ComboBoxItem)?.Content?.ToString();
 
         ReceiptPrinter.PrintInvoice(
             res.Value.Code ?? "—", _selectedGuest.Name, _selectedGuest.PhoneFa, _selectedRoom.Number,
             Fa.Date(today), Fa.Date(checkOut), _guestsCount, _nights,
             Fa.Money(_finalTotalRial), Fa.Money(paidRial), Fa.Money(remainingRial), note,
-            _baseTotalRial, Math.Max(0, _baseTotalRial - _finalTotalRial), depositRial);
+            _baseTotalRial, Math.Max(0, _baseTotalRial - _finalTotalRial), depositRial,
+            orgCat, orgName, orgLetter, orgRole);
 
         _ = SmsService.SendWelcomeSmsAsync(_selectedGuest.PhoneFa, _selectedGuest.Name, _selectedRoom.Number, res.Value.Code ?? "—", Fa.Date(checkOut));
 
@@ -330,6 +335,13 @@ public partial class ReceptionPage : UserControl
         Step2Panel.IsVisible = false;
         Step3Panel.IsVisible = false;
         BackBtn.IsVisible = false;
+    }
+
+    private void OnOrgCategoryChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (OrgDetailsPanel == null) return;
+        var tag = (OrgCategoryCombo?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "عادی";
+        OrgDetailsPanel.IsVisible = tag != "عادی";
     }
 
     private void OnBack(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
