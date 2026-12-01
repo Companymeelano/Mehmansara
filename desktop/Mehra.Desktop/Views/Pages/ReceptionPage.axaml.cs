@@ -337,6 +337,27 @@ public partial class ReceptionPage : UserControl
         BackBtn.IsVisible = false;
     }
 
+    private async void OnAddNewGuest(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var owner = TopLevel.GetTopLevel(this) as Window;
+        if (owner == null) return;
+        var dlg = new GuestDialog();
+        var req = await dlg.ShowDialog<GuestUpsertRequest?>(owner);
+        if (req == null) return;
+        var res = await _api.CreateGuestAsync(req);
+        if (!res.Ok || res.Value == null)
+        {
+            WizardStatus.Text = res.Error ?? "خطا در ثبت مهمان جدید";
+            return;
+        }
+        _selectedGuest = new GuestRow(res.Value);
+        SelectedGuestBadge.Text = $"مهمان: {_selectedGuest.Name} ({_selectedGuest.PhoneFa})";
+        Step1Panel.IsVisible = false;
+        Step2Panel.IsVisible = true;
+        BackBtn.IsVisible = true;
+        await LoadRoomsAsync();
+    }
+
     private void OnOrgCategoryChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (OrgDetailsPanel == null) return;

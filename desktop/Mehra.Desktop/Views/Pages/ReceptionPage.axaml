@@ -14,7 +14,10 @@
     <Border x:Name="Step1Panel" Classes="card">
       <StackPanel Spacing="10">
         <TextBlock Text="مرحلهٔ ۱ از ۳ — جست‌وجوی مهمان (یا افزودن مهمان جدید)" FontSize="15" Classes="bold" />
-        <TextBox x:Name="GuestSearchBox" Watermark="نام، تلفن، کد ملی، شهر، خودرو یا پلاک مهمان را تایپ کنید…" TextChanged="OnGuestSearch" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBox Grid.Column="0" x:Name="GuestSearchBox" Watermark="نام، تلفن، کد ملی، شهر، خودرو یا پلاک مهمان را تایپ کنید…" TextChanged="OnGuestSearch" />
+          <Button Grid.Column="1" Content="➕ ثبت مهمان جدید" Classes="primary" Click="OnAddNewGuest" />
+        </Grid>
         <TextBlock x:Name="SearchHint" Text="برای نمایش نتایج، بخشی از مشخصات مهمان را تایپ کنید." Foreground="#8A93A3" FontSize="12" />
         <ItemsControl x:Name="GuestList" IsVisible="False">
           <ItemsControl.ItemTemplate>
